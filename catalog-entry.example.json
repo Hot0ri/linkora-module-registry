@@ -1,0 +1,22 @@
+{
+  "id": "dev.example.linkora.extension",
+  "name": "Example Linkora Extension",
+  "type": "extension",
+  "publisher": "Example Developer",
+  "trust": "community",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "contractVersion": 2,
+  "minSdk": 26,
+  "architectures": ["arm64-v8a"],
+  "capabilities": ["example.feature"],
+  "dependencies": [],
+  "summary": "A short Marketplace summary",
+  "description": "Explain what the module does and which capabilities it requests.",
+  "featured": false,
+  "published": false,
+  "source": {
+    "repository": "https://github.com/example/linkora-extension",
+    "license": "MIT"
+  }
+}

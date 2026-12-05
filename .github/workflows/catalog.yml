@@ -1,0 +1,45 @@
+name: Community catalog
+
+on:
+  pull_request:
+    paths:
+      - "community/**"
+      - "scripts/build-catalog.mjs"
+  push:
+    branches: [main]
+    paths:
+      - "community/**"
+      - "scripts/build-catalog.mjs"
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out registry
+        uses: actions/checkout@v4
+
+      - name: Generate catalog from manifests
+        env:
+          SOURCE_DATE_EPOCH: ${{ github.event.pull_request.head.sha && '0' || '' }}
+        run: |
+          if [ -n "${GITHUB_HEAD_REF:-}" ]; then
+            node scripts/build-catalog.mjs --output /tmp/catalog-v1.json
+          else
+            export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+            node scripts/build-catalog.mjs --output catalog/catalog-v1.json
+          fi
+
+      - name: Commit generated catalog after merge
+        if: github.event_name == 'push'
+        run: |
+          if git diff --quiet -- catalog/catalog-v1.json; then
+            exit 0
+          fi
+          git config user.name "linkora-catalog-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/catalog-v1.json
+          git commit -m "Update generated community catalog [skip ci]"
+          git push
