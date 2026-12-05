@@ -20,5 +20,12 @@
   "source": {
     "repository": "https://github.com/example/linkora-extension",
     "license": "MIT"
-  }
+  },
+  "contributors": [
+    {
+      "id": "example-dev",
+      "name": "Example Developer",
+      "profileUrl": "https://github.com/example-dev"
+    }
+  ]
 }

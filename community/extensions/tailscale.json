@@ -6,8 +6,8 @@
   "openAction": "dev.hot0ri.linkora.extension.tailscale.OPEN",
   "publisher": "Hot0ri",
   "trust": "community",
-  "version": "0.2.1",
-  "versionCode": 3,
+  "version": "0.2.2",
+  "versionCode": 4,
   "contractVersion": 2,
   "minSdk": 26,
   "architectures": ["arm64-v8a"],
@@ -19,13 +19,30 @@
   "published": true,
   "distribution": {
     "format": "apk",
-    "url": "https://github.com/Hot0ri/linkora-tailscale-extension/raw/release-v0.2.1-apk/linkora-tailscale-extension-v0.2.1.apk",
-    "sha256": "259851dbfe17bda30f82aa60ac838f434e0914ed1cb1c6dda1de349fb8fa3668",
+    "url": "https://github.com/Hot0ri/linkora-tailscale-extension/raw/release-v0.2.2-apk/linkora-tailscale-extension-v0.2.2.apk",
+    "sha256": "189cd32456552bfc083f26248e6802ac45b00e87788335e7e1ca2e766b70a4d4",
     "signerSha256": "f57f52e038d694a9a3c8a72bd157d5179fd638bb23f6d67e190b552ddf9556e6",
-    "sizeBytes": 24363493
+    "sizeBytes": 24402405
   },
   "source": {
     "repository": "https://github.com/Hot0ri/linkora-tailscale-extension",
     "license": "MIT"
-  }
+  },
+  "contributors": [
+    {
+      "id": "Hot0ri",
+      "name": "Hot0ri",
+      "profileUrl": "https://github.com/Hot0ri"
+    },
+    {
+      "id": "github-actions[bot]",
+      "name": "github-actions[bot]",
+      "profileUrl": "https://github.com/apps/github-actions"
+    },
+    {
+      "id": "x1n-Q",
+      "name": "Daniel Depoar",
+      "profileUrl": "https://github.com/x1n-Q"
+    }
+  ]
 }

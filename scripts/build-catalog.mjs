@@ -60,6 +60,21 @@ function validate(module, filename) {
   if (!/^https:\/\//.test(module.source.repository)) {
     throw new Error(`${filename}: source.repository must use HTTPS`);
   }
+  if (module.contributors !== undefined) {
+    if (!Array.isArray(module.contributors) || module.contributors.length > 32) {
+      throw new Error(`${filename}: contributors must be an array with at most 32 entries`);
+    }
+    for (const contributor of module.contributors) {
+      if (!contributor || typeof contributor.id !== "string" || !contributor.id.trim() ||
+          typeof contributor.name !== "string" || !contributor.name.trim()) {
+        throw new Error(`${filename}: contributors need id and name`);
+      }
+      if (contributor.profileUrl !== undefined &&
+          (typeof contributor.profileUrl !== "string" || !/^https:\/\//.test(contributor.profileUrl))) {
+        throw new Error(`${filename}: contributor profileUrl must use HTTPS`);
+      }
+    }
+  }
   if (module.published) {
     if (typeof module.packageName !== "string" || !module.packageName.trim()) {
       throw new Error(`${filename}: published modules need packageName`);
