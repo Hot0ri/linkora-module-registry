@@ -61,6 +61,9 @@ function validate(module, filename) {
     throw new Error(`${filename}: source.repository must use HTTPS`);
   }
   if (module.published) {
+    if (typeof module.packageName !== "string" || !module.packageName.trim()) {
+      throw new Error(`${filename}: published modules need packageName`);
+    }
     if (!module.distribution) throw new Error(`${filename}: published modules need distribution`);
     if (!/^https:\/\//.test(module.distribution.url)) {
       throw new Error(`${filename}: distribution.url must use HTTPS`);

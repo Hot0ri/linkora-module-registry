@@ -1,15 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T12:17:21.000Z",
+  "generatedAt": "2026-12-05T13:22:08.069Z",
   "modules": [
     {
       "id": "community.hot0ri.tailscale",
       "name": "Linkora Tailscale Extension",
       "type": "extension",
+      "packageName": "dev.hot0ri.linkora.extension.tailscale",
+      "openAction": "dev.hot0ri.linkora.extension.tailscale.OPEN",
       "publisher": "Hot0ri",
       "trust": "community",
-      "version": "0.1.0",
-      "versionCode": 1,
+      "version": "0.2.1",
+      "versionCode": 3,
       "contractVersion": 2,
       "minSdk": 26,
       "architectures": [
@@ -19,12 +21,19 @@
         "tailscale.http.expose"
       ],
       "dependencies": [
-        "sample.http.execute"
+        "runtime.http.execute.v1"
       ],
       "summary": "Expose a Linkora project privately over Tailscale",
-      "description": "Community Tailscale extension for Linkora. The current release establishes identity and discovery; tsnet forwarding is planned next.",
-      "featured": false,
-      "published": false,
+      "description": "Community Tailscale extension for Linkora. Connect a user-selected project to a private Tailscale network through the extension-owned service.",
+      "featured": true,
+      "published": true,
+      "distribution": {
+        "format": "apk",
+        "url": "https://github.com/Hot0ri/linkora-tailscale-extension/raw/release-v0.2.1-apk/linkora-tailscale-extension-v0.2.1.apk",
+        "sha256": "259851dbfe17bda30f82aa60ac838f434e0914ed1cb1c6dda1de349fb8fa3668",
+        "signerSha256": "f57f52e038d694a9a3c8a72bd157d5179fd638bb23f6d67e190b552ddf9556e6",
+        "sizeBytes": 24363493
+      },
       "source": {
         "repository": "https://github.com/Hot0ri/linkora-tailscale-extension",
         "license": "MIT"

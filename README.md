@@ -14,9 +14,11 @@ this repository, so a new listing does not require a Linkora Mobile release.
 5. Linkora Marketplace shows the module as **Community**. It remains visibly
    unverified and is never labeled Official or Verified automatically.
 
-The manifest's `published` field is `false` until a release APK, SHA-256, and
-publisher signing certificate have been provided. Source-only listings are
-discoverable in Marketplace but cannot be installed from the app.
+The manifest's `published` field is `false` until a release APK, SHA-256,
+publisher signing certificate, and Android `packageName` have been provided.
+Published entries may also declare an `openAction` so Linkora can launch the
+extension's own UI without hardcoding its package into Core. Source-only
+listings are discoverable in Marketplace but cannot be installed from the app.
 
 Approval means catalog admission, not a security audit. Linkora still warns
 users before enabling Community modules and keeps the module's Android UID and
@@ -27,9 +29,9 @@ requested capabilities visible.
 - [Linkora Tailscale Extension](community/extensions/tailscale.json), developed
   by Hot0ri from [Hot0ri/linkora-tailscale-extension](https://github.com/Hot0ri/linkora-tailscale-extension).
 
-The extension is currently a source-only identity and discovery submission.
-Tailscale forwarding will become installable after its publisher supplies a
-release APK and pinned signing metadata.
+The extension is published as a Community listing with a pinned v0.2.1 APK.
+Linkora still labels it Community and asks the user to review its permissions
+and requested capabilities before installation or use.
 
 ## Registry files
 

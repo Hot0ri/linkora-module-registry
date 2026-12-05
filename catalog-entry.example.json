@@ -2,6 +2,8 @@
   "id": "dev.example.linkora.extension",
   "name": "Example Linkora Extension",
   "type": "extension",
+  "packageName": "dev.example.linkora.extension",
+  "openAction": "dev.example.linkora.extension.OPEN",
   "publisher": "Example Developer",
   "trust": "community",
   "version": "1.0.0",
